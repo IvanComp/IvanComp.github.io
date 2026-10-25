@@ -47,6 +47,29 @@ sections:
             new_tab: true
           - label: "Additional Information"
             url: "/tools/ap4fed/"
+      - name: "COORDINATE 2.0"
+        summary: "Discrete-event simulation and runtime adaptation for fault-tolerant multi-agent systems."
+        image: "/assets/images/tools/COORDINATE.png"
+        image_alt: "COORDINATE 2.0"
+        status_label: "Active Development"
+        status_type: "development"
+        description: "A customizable simulator for comparing coordination architectures in fault-tolerant multi-agent systems."
+        year: "2026"
+        availability: "Open source"
+        domain: "Performance Analysis"
+        tags:
+          - "Multi-Agent Systems"
+          - "Runtime Adaptation"
+          - "Discrete-Event Simulation"
+        links:
+          - label: "GitHub"
+            url: "https://github.com/IvanComp/COORDINATE-2.0"
+            new_tab: true
+          - label: "Docker Hub"
+            url: "https://hub.docker.com/r/ivancompd/coordinate-2.0"
+            new_tab: true
+          - label: "Additional Information"
+            url: "/tools/coordinate-2.0/"
       - name: "Developing New Things..."
         image: "/assets/images/tools/develop.gif"
         image_alt: "Developing new tools"
