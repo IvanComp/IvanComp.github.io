@@ -144,6 +144,20 @@ sections:
     icon: "conference"
     entries:
       - citation: >-
+          Pegoraro, M., Pettinari, S., **Compagnucci, I.**, Franceschetti, M.,
+          & Seiger, R. (2026). **Emergent Behavior and Uncertainty in
+          IoT-Enhanced Business Processes: Challenges and Future Directions**.
+          In *10th International Workshop on Business Processes Meet the
+          Internet of Things (BP-Meet-IoT 2026)*. Enschede, The Netherlands,
+          15 September 2026.
+        links:
+          - label: "Link"
+            url: "https://doi.org/10.83095/ceurws_04310_007"
+            new_tab: true
+          - label: "PDF"
+            url: "/assets/file/BPmeetIoT.pdf"
+            new_tab: true
+      - citation: >-
           Kurkchi, Y., **Compagnucci, I.**, & Trubiani, C. (2026).
           **Understanding the Concepts behind Ethics in Designing
           Cyber-Physical Systems**. In *19th International Conference on the
