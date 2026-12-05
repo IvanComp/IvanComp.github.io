@@ -9,7 +9,7 @@ organizing_committee:
     - title: '"Innovations in Software Architecture using Agentic AI: Design, Evaluation, and Runtime Solutions"'
       short_name: "VSI:Innov. in SA using Ag. AI"
       venue: "Information and Software Technology"
-      status: "To appear"
+      url: "https://www.sciencedirect.com/special-issue/339796/innovations-in-software-architecture-using-agentic-ai-design-evaluation-and-runtime-solutions"
       guest_editors: "Rodrigo Falcão, Rafael Capilla, Frank Elberzhager, Pablo Oliveira Antonino and Ivan Compagnucci"
   workshop:
     - title: "3rd International Workshop on Software Architecture and Generative AI"
