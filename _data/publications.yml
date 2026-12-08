@@ -22,6 +22,10 @@ sections:
           *Journal of Systems and Software*. Accepted for publication.
         image: "/images/journal/jss.jpg"
         image_alt: "Journal of Systems and Software"
+        links:
+          - label: "PDF"
+            url: "/assets/file/JSS-XAIFL.pdf"
+            new_tab: true
       - citation: >-
           **Compagnucci, I.**, Lu, Q., Trubiani, C. (2026).
           "**Agentic Runtime Reconfiguration of Architectural Patterns in
