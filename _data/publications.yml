@@ -16,6 +16,13 @@ sections:
     icon: "journal"
     entries:
       - citation: >-
+          **Compagnucci, I.**, De Sousa Serafim, P. B., & Trubiani, C.
+          "**Leveraging Runtime Explanation Similarity for Architectural
+          Patterns in Federated Learning**".
+          *Journal of Systems and Software*. Accepted for publication.
+        image: "/images/journal/jss.jpg"
+        image_alt: "Journal of Systems and Software"
+      - citation: >-
           **Compagnucci, I.**, Lu, Q., Trubiani, C. (2026).
           "**Agentic Runtime Reconfiguration of Architectural Patterns in
           Federated Learning**".
