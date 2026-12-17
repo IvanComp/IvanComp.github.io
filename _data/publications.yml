@@ -104,6 +104,22 @@ sections:
     icon: "conference"
     entries:
       - citation: >-
+          **Performance-based Sensitivity Analysis of Architectural Patterns
+          in Federated Learning**. Accepted for publication at the
+          *IEEE International Conference on Software Architecture (ICSA 2027)*.
+        links:
+          - label: "Pre-Print"
+            url: "/assets/file/ICSA27-Sensitivity.pdf"
+            new_tab: true
+      - citation: >-
+          **Peer-Preservation Behavior in Agentic Systems? An Answer Through
+          the Lens of Architectural Patterns**. Accepted for publication at the
+          *IEEE International Conference on Software Architecture (ICSA 2027)*.
+        links:
+          - label: "Pre-Print"
+            url: "/assets/file/ICSA27-Peer-Preservation.pdf"
+            new_tab: true
+      - citation: >-
           Silvetti, S., **Compagnucci, I.**, Cairoli, F., Trubiani, C., &
           Nenzi, L. (2026). **Time Robustness for Point-Based Semantics of
           Metric Interval Temporal Logic**. In *23rd International Conference on
