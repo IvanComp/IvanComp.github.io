@@ -104,6 +104,7 @@ sections:
     icon: "conference"
     entries:
       - citation: >-
+          **Compagnucci, I.**, Lu, Q., & Trubiani, C. (2027).
           **Peer-Preservation Behavior in Agentic Systems? An Answer Through
           the Lens of Architectural Patterns**. In *24th IEEE International
           Conference on Software Architecture (ICSA)*. Sydney, Australia,
@@ -113,6 +114,7 @@ sections:
             url: "/assets/file/ICSA27-Peer-Preservation.pdf"
             new_tab: true
       - citation: >-
+          **Compagnucci, I.**, Diaz-Pace, A., & Trubiani, C. (2027).
           **Performance-based Sensitivity Analysis of Architectural Patterns
           in Federated Learning**. In *24th IEEE International Conference on
           Software Architecture (ICSA)*. Sydney, Australia, 8-12 March 2027.
