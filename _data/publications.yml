@@ -107,7 +107,7 @@ sections:
           **Compagnucci, I.**, Lu, Q., & Trubiani, C. (2027).
           **Peer-Preservation Behavior in Agentic Systems? An Answer Through
           the Lens of Architectural Patterns**. In *24th IEEE International
-          Conference on Software Architecture (ICSA)*. Sydney, Australia,
+          Conference on Software Architecture (<strong class="conference-acronym">ICSA</strong>)*. Sydney, Australia,
           8-12 March 2027.
         links:
           - label: "Pre-Print"
@@ -117,7 +117,7 @@ sections:
           **Compagnucci, I.**, Diaz-Pace, A., & Trubiani, C. (2027).
           **Performance-based Sensitivity Analysis of Architectural Patterns
           in Federated Learning**. In *24th IEEE International Conference on
-          Software Architecture (ICSA)*. Sydney, Australia, 8-12 March 2027.
+          Software Architecture (<strong class="conference-acronym">ICSA</strong>)*. Sydney, Australia, 8-12 March 2027.
         links:
           - label: "Pre-Print"
             url: "/assets/file/ICSA27-Sensitivity.pdf"
@@ -126,7 +126,7 @@ sections:
           Silvetti, S., **Compagnucci, I.**, Cairoli, F., Trubiani, C., &
           Nenzi, L. (2026). **Time Robustness for Point-Based Semantics of
           Metric Interval Temporal Logic**. In *23rd International Conference on
-          Principles of Knowledge Representation and Reasoning (KR)*. Lisbon,
+          Principles of Knowledge Representation and Reasoning (<strong class="conference-acronym">KR</strong>)*. Lisbon,
           Portugal, 20-23 July 2026.
         links:
           - label: "Link"
@@ -140,7 +140,7 @@ sections:
           Baresi, L., **Compagnucci, I.**, Lestingi, L., & Trubiani, C. (2026).
           **Adaptive Toggling of Architectural Patterns for Federated Learning**.
           In *International Conference on Software Engineering for Adaptive
-          and Self-Managing Systems (SEAMS)*. Rio de Janeiro, Brazil,
+          and Self-Managing Systems (<strong class="conference-acronym">SEAMS</strong>)*. Rio de Janeiro, Brazil,
           13-14 April 2026.
         links:
           - label: "Link"
@@ -154,7 +154,7 @@ sections:
           **Compagnucci, I.**, Pinciroli, R., & Trubiani, C. (2025).
           **Performance Analysis of Architectural Patterns for Federated Learning
           Systems**. In *22nd IEEE International Conference on Software
-          Architecture (ICSA)*. Odense, Denmark, 31 March - 4 April 2025.
+          Architecture (<strong class="conference-acronym">ICSA</strong>)*. Odense, Denmark, 31 March - 4 April 2025.
         links:
           - label: "Link"
             url: "https://ieeexplore.ieee.org/abstract/document/10978942"
@@ -191,7 +191,7 @@ sections:
           Kurkchi, Y., **Compagnucci, I.**, & Trubiani, C. (2026).
           **Understanding the Concepts behind Ethics in Designing
           Cyber-Physical Systems**. In *19th International Conference on the
-          Quality of Information and Communications Technology (QUATIC 2026)*.
+          Quality of Information and Communications Technology (QUATIC)*.
           Genoa, Italy, 9-11 September 2026.
         links:
           - label: "Link"

@@ -662,6 +662,15 @@ a.tool-badge--award:hover {
   margin: 0;
 }
 
+.publication-item__text .conference-acronym {
+  padding: 0.02em 0.32em;
+  border-radius: 0.28em;
+  background-color: #f7e7dd;
+  color: #824027;
+  font-style: normal;
+  font-weight: 700;
+}
+
 .publication-item__content {
   min-width: 0;
   flex: 1;
