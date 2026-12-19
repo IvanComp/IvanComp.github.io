@@ -6,3 +6,11 @@ Gemfile.lock
 .DS_Store
 __pycache__/
 *.pyc
+
+/.idea/
+/assets/graphify-out/
+*.bak
+.~lock.*#
+*Fantacalcio*
+/build_fantacalcio_excel.py
+/Sincronizza_checkbox_Google_Sheets.gs
