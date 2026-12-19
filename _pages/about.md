@@ -12,7 +12,17 @@ Hello! I’m <strong>Ivan Compagnucci</strong>, a PostDoctoral Researcher at Gra
 
 I received my M.Sc. in Computer Science (May 2020) and my Ph.D. in Computer Science and Mathematics (July 2024) from the University of Camerino. My doctoral disseration proposed an approach to support IoT-Enhanced Business Processes with the Digital Twin paradigm.
 
-My research covers several topics, ranging from <strong>Business Process Management</strong>, where I have worked on the modeling and analysis of IoT-enhanced business processes and on <strong>Digital Process Twins</strong>, to <strong>AI for Software Engineering</strong>. More recently, I have focused on software architecture and the performance of AI-augmented and agentic systems, especially in the context of Federated Learning.
+<style>
+  .topic{ font-weight:600; padding:0 .3em; border-radius:4px; white-space:nowrap; }
+  .t-arch{ color:#1d4ed8; background:#dbeafe; }
+  .t-ai{ color:#7e22ce; background:#f3e8ff; }
+  .t-fl{ color:#15803d; background:#dcfce7; }
+  .t-perf{ color:#c2410c; background:#ffedd5; }
+  .t-adapt{ color:#0f766e; background:#ccfbf1; }
+  .t-bpm{ color:#475569; background:#e2e8f0; }
+</style>
+
+My research lies at the intersection of <span class="topic t-arch">Software Architecture</span> and <span class="topic t-ai">AI-based Systems</span>. I study how architectural design choices and runtime conditions affect the performance and quality of AI-augmented and <span class="topic t-ai">Agentic Systems</span>, with a particular focus on <span class="topic t-fl">Federated Learning</span>. My current work covers <span class="topic t-arch">Architectural Patterns</span>, <span class="topic t-perf">Performance Evaluation</span> and benchmarking, and <span class="topic t-adapt">Runtime Self-Adaptation</span>, including agentic approaches that reconfigure systems while they run. During my Ph.D., I worked on <span class="topic t-bpm">Business Process Management</span>, focusing on the modeling and analysis of IoT-enhanced business processes and on <span class="topic t-bpm">Digital Process Twins</span>.
 
 [Academic CV](../files/IvanCompagnucciCV.pdf)
 
