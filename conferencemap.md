@@ -10,7 +10,7 @@ permalink: /conferencemap/
 #atlas h1{font-size:clamp(25px,3vw,36px);letter-spacing:-.04em;margin:0}
 #atlas button,#atlas select{font:inherit;font-size:14px;color:inherit;background:white;border:1px solid #c9d9df;border-radius:8px;padding:8px 12px;cursor:pointer;width:auto;margin:0}
 #atlas button:hover,#atlas button[aria-pressed=true]{background:#e2f5f0;color:#006558}
-#atlas .stats{display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0;border-block:1px solid #dce5eb;padding:15px 0;color:#52687a;font-size:14px}
+#atlas .stats{display:grid;grid-template-columns:repeat(2,1fr);margin:22px 0;border-block:1px solid #dce5eb;padding:15px 0;color:#52687a;font-size:14px}
 #atlas .stats div{padding-left:14px;border-left:3px solid #1c9787}
 #atlas strong{display:block;color:#193952;font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums}
 #atlas .grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(290px,1fr);gap:24px}
@@ -36,8 +36,6 @@ permalink: /conferencemap/
 <div class="stats" aria-live="polite">
 <div><strong></strong>Countries</div>
 <div><strong></strong>Cities</div>
-<div><strong></strong>Conferences</div>
-<div><strong></strong>Research visits</div>
 </div>
 <div class="grid">
 <div class="stage">
@@ -59,15 +57,8 @@ const events=[
 ].sort((a,b)=>b.year-a.year);
 for(const y of new Set(events.map(e=>e.year))) year.add(new Option(y,y));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let resumeTimer, globe, cities, countries, features=[], rotating=!reduced;
-function rotate(on){
- rotating=on;
- if(globe) globe.controls().autoRotate=on;
-}
+let globe, cities, countries, features=[];
 function focusCity(city,fromMap){
- clearTimeout(resumeTimer);
- if(!reduced)resumeTimer=setTimeout(()=>rotate(true),8000);
- rotate(false);
  for(const d of cities){
  d.row.classList.toggle('active',d===city);
  d.row.firstChild.setAttribute('aria-pressed',String(d===city));
@@ -96,8 +87,7 @@ function update(){
  groups.get(e.place).items.push(e);
  }
  cities=Array.from(groups.values());
- const visits=selected.filter(e=>e.type==='visit'||/^Visiting Research/i.test(e.name)).length;
- const totals=[countries.size,cities.length,selected.length-visits,visits];
+ const totals=[countries.size,cities.length];
  root.querySelectorAll('strong').forEach((el,i)=>el.textContent=totals[i]);
  list.replaceChildren();
  for(const city of cities){
@@ -151,10 +141,8 @@ async function init(){
  globe.globeMaterial().color.set('#24567c');
  globe.renderer().setPixelRatio(Math.min(devicePixelRatio,1.6));
  const controls=globe.controls();
- Object.assign(controls,{enablePan:false,minDistance:130,maxDistance:470,autoRotateSpeed:.42});
- 
- controls.addEventListener('start',()=>{clearTimeout(resumeTimer);rotate(false)});
- controls.addEventListener('end',()=>{if(!reduced)resumeTimer=setTimeout(()=>rotate(true),8000)});
+ Object.assign(controls,{enablePan:false,minDistance:130,maxDistance:470,autoRotate:true,autoRotateSpeed:.42});
+
  function resize(){
  const w=mount.clientWidth,h=mount.clientHeight;
  globe.width(w).height(h);
@@ -166,7 +154,6 @@ async function init(){
  resize();
  globe.pointOfView({lat:26,lng:-12,altitude:2.1});
  paint();
- rotate(rotating);
  q('.atlas-status').textContent='';
  new IntersectionObserver(([entry])=>entry.isIntersecting?globe.resumeAnimation():globe.pauseAnimation()).observe(mount);
  }catch(error){

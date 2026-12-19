@@ -12,7 +12,7 @@
 html[data-theme=dark]{color-scheme:dark;--bg:#0e1621;--panel:#172433;--line:#304154;--ink:#edf4fc;--muted:#b1c2d5;--accent:#65dfcb;background:var(--bg)}
 html[data-theme=dark] body{background:var(--bg);color:#cedae7}
 html[data-theme=dark] :is(.masthead,.masthead__inner-wrap,.greedy-nav,.visible-links,.page__footer){background:var(--bg)!important;color:var(--muted);border-color:var(--line)}
-html[data-theme=dark] :is(.greedy-nav .hidden-links,.author__urls,.cm-card,.cm-head,.resource-link,.tool-item,.tools-overview__stats div,.tool-pipeline__item,.conference-detail__pill,.custom-button,.notice,pre,code,select,input,textarea,#appearance){background:var(--panel)!important;color:var(--ink)!important;border-color:var(--line)!important}
+html[data-theme=dark] :is(.greedy-nav .hidden-links,.cm-card,.cm-head,.resource-link,.tool-item,.tools-overview__stats div,.tool-pipeline__item,.conference-detail__pill,.custom-button,.notice,pre,code,select,input,textarea,#appearance){background:var(--panel)!important;color:var(--ink)!important;border-color:var(--line)!important}
 html[data-theme=dark] :is(h1,h2,h3,h4,h5,h6,.author__name,.activity-item__text,.publication-item,.publication-filter label,.tool-item__meta dd,.tools-overview__stats dt,.award-feature__meta dt,.cm-head,.greedy-nav a){color:var(--ink)!important}
 html[data-theme=dark] :is(.author__bio,.author__urls a,.author__urls li,.activity-item__venue,.activity-item__organizers,.tool-item__domain,.tool-item__summary,.tool-item__meta dt,.tools-overview__summary,.tools-overview__stats dd,.tool-pipeline__item p,.awards-page,.award-feature__summary,.award-feature__meta dd,figcaption,.page__footer-copyright,.page__footer-copyright strong,.n-label){color:var(--muted)!important}
 html[data-theme=dark] :is(.page__content a:not(.btn):not(.tool-badge),.page__footer a,.publication-item__link,.activity-item__link,.greedy-nav a:hover,.conference-acronym,.award-feature__eyebrow){color:var(--accent)!important}
@@ -30,4 +30,15 @@ html[data-theme=dark] #atlas .list{scrollbar-color:#456074 var(--bg)}
 html[data-theme=dark] #atlas .key:before{background:var(--accent)}
 html[data-theme=dark] #appearance{color:#ffdc95!important}
 @media print{#appearance{display:none}}
+html[data-theme=dark] .sidebar .author__urls .fa-github{color:var(--ink)!important}
+html[data-theme=dark] .sidebar .author__urls .fa-linkedin{color:#61b8f5!important}
+.sidebar .author__urls .profile-mail{display:flex;align-items:baseline;white-space:normal}
+.sidebar .profile-mail i{flex:none}
+.sidebar .profile-mail span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:1199.98px){
+ .sidebar .author__urls{max-width:calc(100vw - 32px);width:max-content}
+ html[data-theme=dark] .sidebar .author__urls{background:var(--panel);border-color:var(--line)}
+ html[data-theme=dark] .sidebar .author__urls:before{border-bottom-color:var(--line)}
+ html[data-theme=dark] .sidebar .author__urls:after{border-bottom-color:var(--panel)}
+}
 </style>
