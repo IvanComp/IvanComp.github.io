@@ -106,9 +106,11 @@ My research lies at the intersection of <span class="topic t-arch">Software Arch
     `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='4' height='2'><rect width='100%' height='100%' fill='%23${hex}'/></svg>`;
 
   const globe = Globe({ waitForGlobeReady:true, animateIn:true })(mount)
-    .backgroundColor('#ffffff')
+    .backgroundColor(document.documentElement.dataset.theme==='dark'?'#172433':'#ffffff')
     .globeImageUrl(OCEAN_TEX)
     .bumpImageUrl(null);
+
+  window.addEventListener('site-theme',()=>globe.backgroundColor(document.documentElement.dataset.theme==='dark'?'#172433':'#ffffff'));
 
   // materiale neutro
   const mat = globe.globeMaterial();

@@ -1,0 +1,33 @@
+<script>
+(function(){
+ let mode='dark';
+ try{if(localStorage.getItem('ivan-theme')==='light')mode='light'}catch(e){}
+ document.documentElement.dataset.theme=mode;
+})();
+</script>
+<style>
+#appearance{position:fixed;right:14px;bottom:15px;z-index:1100;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid #aebdca;background:#fff;color:#20354b;box-shadow:0 3px 14px #0002;cursor:pointer;padding:0}
+#appearance:focus-visible{outline:3px solid #17baa7;outline-offset:3px}
+#appearance svg{width:21px;height:21px}
+html[data-theme=dark]{color-scheme:dark;--bg:#0e1621;--panel:#172433;--line:#304154;--ink:#edf4fc;--muted:#b1c2d5;--accent:#65dfcb;background:var(--bg)}
+html[data-theme=dark] body{background:var(--bg);color:#cedae7}
+html[data-theme=dark] :is(.masthead,.masthead__inner-wrap,.greedy-nav,.visible-links,.page__footer){background:var(--bg)!important;color:var(--muted);border-color:var(--line)}
+html[data-theme=dark] :is(.greedy-nav .hidden-links,.author__urls,.cm-card,.cm-head,.resource-link,.tool-item,.tools-overview__stats div,.tool-pipeline__item,.conference-detail__pill,.custom-button,.notice,pre,code,select,input,textarea,#appearance){background:var(--panel)!important;color:var(--ink)!important;border-color:var(--line)!important}
+html[data-theme=dark] :is(h1,h2,h3,h4,h5,h6,.author__name,.activity-item__text,.publication-item,.publication-filter label,.tool-item__meta dd,.tools-overview__stats dt,.award-feature__meta dt,.cm-head,.greedy-nav a){color:var(--ink)!important}
+html[data-theme=dark] :is(.author__bio,.author__urls a,.author__urls li,.activity-item__venue,.activity-item__organizers,.tool-item__domain,.tool-item__summary,.tool-item__meta dt,.tools-overview__summary,.tools-overview__stats dd,.tool-pipeline__item p,.awards-page,.award-feature__summary,.award-feature__meta dd,figcaption,.page__footer-copyright,.page__footer-copyright strong,.n-label){color:var(--muted)!important}
+html[data-theme=dark] :is(.page__content a:not(.btn):not(.tool-badge),.page__footer a,.publication-item__link,.activity-item__link,.greedy-nav a:hover,.conference-acronym,.award-feature__eyebrow){color:var(--accent)!important}
+html[data-theme=dark] :is(hr,h2,th,td,.author__avatar img,.award-feature__links a,#atlas .stats,#atlas .row){border-color:var(--line)!important}
+html[data-theme=dark] :is(.award-feature__links a:hover,.resource-link:hover,tbody tr:hover){background:#213747!important}
+html[data-theme=dark] #atlas,html[data-theme=dark] #atlas strong{color:var(--ink)}
+html[data-theme=dark] #atlas :is(.stats,small,.bar){color:var(--muted)}
+html[data-theme=dark] #atlas .stage{background:var(--panel)}
+html[data-theme=dark] #atlas button{background:var(--panel);border-color:var(--line);color:var(--ink)}
+html[data-theme=dark] #atlas .row button{background:transparent}
+html[data-theme=dark] #atlas :is(.row.active,.row:hover,button:hover){background:#193b42}
+html[data-theme=dark] #atlas a,html[data-theme=dark] #atlas .row button:hover{color:var(--accent)}
+html[data-theme=dark] #atlas .scene-tooltip{background:#0b1524;color:#fff}
+html[data-theme=dark] #atlas .list{scrollbar-color:#456074 var(--bg)}
+html[data-theme=dark] #atlas .key:before{background:var(--accent)}
+html[data-theme=dark] #appearance{color:#ffdc95!important}
+@media print{#appearance{display:none}}
+</style>

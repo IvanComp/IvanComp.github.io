@@ -29,7 +29,8 @@ permalink: /conferencemap/
 #atlas a{display:flex;justify-content:space-between;gap:8px;color:#007467;font-size:14px;padding:4px 0;text-decoration:none}
 #atlas a:hover{text-decoration:underline}
 #atlas .scene-tooltip{color:white;background:#14374c;border-radius:7px;padding:6px 10px;font:14px system-ui}
-#atlas .notice{position:absolute;inset:40% 10% auto;text-align:center;pointer-events:none}
+#atlas .atlas-status:empty,#atlas .scene-tooltip:empty,#cm-mini .scene-tooltip:empty{display:none!important}
+#atlas .atlas-status{position:absolute;inset:40% 10% auto;text-align:center;pointer-events:none}
 @media(max-width:760px){#atlas .grid{grid-template-columns:1fr}#atlas .stage{height:clamp(340px,100vw,470px)}#atlas .stats{grid-template-columns:1fr 1fr;gap:16px}#atlas .list{max-height:none}#atlas .bar{left:10px;right:10px}}
 </style>
 
@@ -44,7 +45,7 @@ permalink: /conferencemap/
 <div class="grid">
 <div class="stage">
 <div id="sphere"></div>
-<div class="notice" role="status">Loading globe…</div>
+<div class="atlas-status" role="status">Loading globe…</div>
 <div class="bar"><span class="key">Host countries</span><button id="spin" disabled>Pause rotation</button></div>
 </div>
 <section><h2>Explore by city</h2><div class="list"></div></section>
@@ -77,9 +78,15 @@ function focusCity(city,fromMap){
  if(globe) globe.pointOfView({lat:city.lat,lng:city.lng,altitude:1.05},reduced?0:750);
  if(fromMap) city.row.scrollIntoView({block:'nearest',behavior:reduced?'auto':'smooth'});
 }
+const night=()=>document.documentElement.dataset.theme==='dark';
+window.addEventListener('site-theme',paint);
 function paint(){
  if(!globe)return;
- globe.pointsData(cities).polygonCapColor(f=>countries.has(f.properties.name)?'#12988a':'#b2c9cc');
+ globe.backgroundColor(night()?'#172433':'#f3f8fa');
+ globe.globeMaterial().color.set(night()?'#123e60':'#24567c');
+ globe.atmosphereColor(night()?'#47b9d1':'#91cae6');
+ globe.polygonStrokeColor(()=>night()?'#91b0bf':'#f5ffff');
+ globe.pointsData(cities).polygonCapColor(f=>countries.has(f.properties.name)?(night()?'#46dbc1':'#12988a'):(night()?'#51788a':'#b2c9cc'));
 }
 function update(){
  const selected=events.filter(e=>!year.value||String(e.year)===year.value);
@@ -164,12 +171,12 @@ async function init(){
  paint();
  rotate(rotating);
  spin.disabled=false;
- q('.notice').textContent='';
+ q('.atlas-status').textContent='';
  new IntersectionObserver(([entry])=>entry.isIntersecting?globe.resumeAnimation():globe.pauseAnimation()).observe(mount);
  }catch(error){
  console.warn(error);
  globe=null;
- q('.notice').textContent='Globe unavailable. Explore the events by city instead.';
+ q('.atlas-status').textContent='Globe unavailable. Explore the events by city instead.';
  }
 }
 init();
