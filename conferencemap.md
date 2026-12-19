@@ -6,7 +6,7 @@ permalink: /conferencemap/
 <style>
 #atlas{max-width:1170px;margin:2rem auto;padding:0 4%;color:#18334a;font:16px/1.45 system-ui,sans-serif}
 #atlas *{box-sizing:border-box}
-#atlas header,#atlas .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#atlas header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 #atlas h1{font-size:clamp(25px,3vw,36px);letter-spacing:-.04em;margin:0}
 #atlas button,#atlas select{font:inherit;font-size:14px;color:inherit;background:white;border:1px solid #c9d9df;border-radius:8px;padding:8px 12px;cursor:pointer;width:auto;margin:0}
 #atlas button:hover,#atlas button[aria-pressed=true]{background:#e2f5f0;color:#006558}
@@ -15,12 +15,9 @@ permalink: /conferencemap/
 #atlas strong{display:block;color:#193952;font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums}
 #atlas .grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(290px,1fr);gap:24px}
 #atlas .stage{position:relative;background:#f3f8fa;border-radius:18px;overflow:hidden;height:clamp(435px,62vh,620px)}
-#sphere{position:absolute;inset:0 0 56px}
+#sphere{position:absolute;inset:0}
 #sphere canvas{display:block}
-#atlas .bar{position:absolute;bottom:14px;left:16px;right:16px;font-size:13px}
-#atlas .key:before{content:"";display:inline-block;background:#128d81;width:10px;height:10px;border-radius:50%;margin-right:7px}
-#atlas h2{font-size:19px;margin:0 0 10px;padding:0;border:0}
-#atlas .list{max-height:clamp(390px,56vh,570px);overflow:auto}
+#atlas .list{max-height:clamp(435px,62vh,620px);overflow:auto}
 #atlas .row{padding:10px 4px;border-top:1px solid #dde7ea}
 #atlas .row.active{background:#effaf7}
 #atlas .row button{background:transparent;text-align:left;border:none;padding:2px 0;font-weight:650;font-size:16px}
@@ -31,13 +28,13 @@ permalink: /conferencemap/
 #atlas .scene-tooltip{color:white;background:#14374c;border-radius:7px;padding:6px 10px;font:14px system-ui}
 #atlas .atlas-status:empty,#atlas .scene-tooltip:empty,#cm-mini .scene-tooltip:empty{display:none!important}
 #atlas .atlas-status{position:absolute;inset:40% 10% auto;text-align:center;pointer-events:none}
-@media(max-width:760px){#atlas .grid{grid-template-columns:1fr}#atlas .stage{height:clamp(340px,100vw,470px)}#atlas .stats{grid-template-columns:1fr 1fr;gap:16px}#atlas .list{max-height:none}#atlas .bar{left:10px;right:10px}}
+@media(max-width:760px){#atlas .grid{grid-template-columns:1fr}#atlas .stage{height:clamp(340px,100vw,470px)}#atlas .stats{grid-template-columns:1fr 1fr;gap:16px}#atlas .list{max-height:none}}
 </style>
 
 <main id="atlas">
 <header><h1>Conference Map</h1><select aria-label="Filter by year" id="ay"><option value="">All years</option></select></header>
 <div class="stats" aria-live="polite">
-<div><strong></strong>Host countries</div>
+<div><strong></strong>Countries</div>
 <div><strong></strong>Cities</div>
 <div><strong></strong>Conferences</div>
 <div><strong></strong>Research visits</div>
@@ -46,16 +43,15 @@ permalink: /conferencemap/
 <div class="stage">
 <div id="sphere"></div>
 <div class="atlas-status" role="status">Loading globe…</div>
-<div class="bar"><span class="key">Host countries</span><button id="spin" disabled>Pause rotation</button></div>
 </div>
-<section><h2>Explore by city</h2><div class="list"></div></section>
+<section aria-label="Cities"><div class="list"></div></section>
 </div>
 </main>
 
 <script>
 (function(){
 const root=document.querySelector('#atlas'), q=s=>root.querySelector(s);
-const mount=q('#sphere'), year=q('#ay'), spin=q('#spin'), list=q('.list');
+const mount=q('#sphere'), year=q('#ay'), list=q('.list');
 const events=[
 {% for c in site.data.conferences %}
 {place:{{ c.place | jsonify }},name:{{ c.name | jsonify }},year:{{ c.year | jsonify }},lat:{{ c.lat | jsonify }},lng:{{ c.lng | jsonify }},url:{{ c.url | relative_url | jsonify }},type:{{ c.type | jsonify }}},
@@ -63,13 +59,14 @@ const events=[
 ].sort((a,b)=>b.year-a.year);
 for(const y of new Set(events.map(e=>e.year))) year.add(new Option(y,y));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let globe, cities, countries, features=[], rotating=!reduced;
+let resumeTimer, globe, cities, countries, features=[], rotating=!reduced;
 function rotate(on){
  rotating=on;
- spin.textContent=on?'Pause rotation':'Start rotation';
  if(globe) globe.controls().autoRotate=on;
 }
 function focusCity(city,fromMap){
+ clearTimeout(resumeTimer);
+ if(!reduced)resumeTimer=setTimeout(()=>rotate(true),8000);
  rotate(false);
  for(const d of cities){
  d.row.classList.toggle('active',d===city);
@@ -129,9 +126,7 @@ function update(){
  }
 }
 year.onchange=update;
-spin.onclick=()=>rotate(!rotating);
 update();
-rotate(rotating);
 function load(url){
  return new Promise((ok,fail)=>{
  const s=document.createElement('script');
@@ -157,7 +152,9 @@ async function init(){
  globe.renderer().setPixelRatio(Math.min(devicePixelRatio,1.6));
  const controls=globe.controls();
  Object.assign(controls,{enablePan:false,minDistance:130,maxDistance:470,autoRotateSpeed:.42});
- controls.addEventListener('start',()=>rotate(false));
+ 
+ controls.addEventListener('start',()=>{clearTimeout(resumeTimer);rotate(false)});
+ controls.addEventListener('end',()=>{if(!reduced)resumeTimer=setTimeout(()=>rotate(true),8000)});
  function resize(){
  const w=mount.clientWidth,h=mount.clientHeight;
  globe.width(w).height(h);
@@ -170,7 +167,6 @@ async function init(){
  globe.pointOfView({lat:26,lng:-12,altitude:2.1});
  paint();
  rotate(rotating);
- spin.disabled=false;
  q('.atlas-status').textContent='';
  new IntersectionObserver(([entry])=>entry.isIntersecting?globe.resumeAnimation():globe.pauseAnimation()).observe(mount);
  }catch(error){
