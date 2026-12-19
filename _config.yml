@@ -158,6 +158,13 @@ include:
   - _pages
   - files
 exclude:
+  - "**/*.bak"
+  - "__pycache__"
+  - "assets/graphify-out"
+  - "build_fantacalcio_excel.py"
+  - "Sincronizza_checkbox_Google_Sheets.gs"
+  - ".Guida_Asta_Fantacalcio_Serie_A_2026-27_recalculated.xlsx"
+  - ".~lock.Guida_Asta_Fantacalcio_Serie_A_2026-27.xlsx#"
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache
