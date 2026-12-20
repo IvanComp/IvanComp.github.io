@@ -1,11 +1,14 @@
 <script>
 (function(){
- let mode='dark';
- try{if(localStorage.getItem('ivan-theme')==='light')mode='light'}catch(e){}
+ let mode='light';
+ try{if(localStorage.getItem('ivan-theme')==='dark')mode='dark'}catch(e){}
  document.documentElement.dataset.theme=mode;
 })();
 </script>
 <style>
+html[data-theme=light]{color-scheme:light;--bg:#f8f8f5;background:var(--bg)}
+html[data-theme=light] :is(body,.masthead,.masthead__inner-wrap,.greedy-nav,.visible-links,.page__footer){background-color:var(--bg)}
+html[data-theme=light] .page__content a:not([class]){color:#17638b}
 #appearance{position:fixed;right:14px;bottom:15px;z-index:1100;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid #aebdca;background:#fff;color:#20354b;box-shadow:0 3px 14px #0002;cursor:pointer;padding:0}
 #appearance:focus-visible{outline:3px solid #17baa7;outline-offset:3px}
 #appearance svg{width:21px;height:21px}
