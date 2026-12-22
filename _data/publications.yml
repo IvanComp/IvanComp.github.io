@@ -16,10 +16,10 @@ sections:
     icon: "journal"
     entries:
       - citation: >-
-          **Compagnucci, I.**, De Sousa Serafim, P. B., & Trubiani, C. (2026).
+          **Compagnucci, I.**, De Sousa Serafim, P. B., & Trubiani, C. (2027).
           "**Leveraging Runtime Explanation Similarity for Architectural
           Patterns in Federated Learning**".
-          *Journal of Systems and Software*, In Press, 113227.
+          *Journal of Systems and Software*, 247, 113227.
         image: "/images/journal/jss.jpg"
         image_alt: "Journal of Systems and Software"
         links:
